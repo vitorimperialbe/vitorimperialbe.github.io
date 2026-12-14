@@ -3,8 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vitor Imperial sites</title>
+<title>Vitor Imperial | Sites para pequenos negócios</title>
 <meta name="description" content="Sou o Vitor Imperial, desenvolvedor web. Faço sites para pequenos negócios, com atendimento direto e preço justo.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- Prévia do link (WhatsApp, Instagram, Facebook).
+     Quando o site estiver no ar, troque "og.png" pelo endereço completo,
+     ex.: https://seudominio.com.br/og.png, e preencha og:url. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Vitor Imperial | Sites para pequenos negócios">
+<meta property="og:description" content="Atendimento direto, preço fechado e orçamento pelo WhatsApp.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -38,10 +52,10 @@ nav .wrap{display:flex;align-items:center;gap:28px;min-height:64px;padding-inlin
 nav b{font:800 19px Archivo,sans-serif;font-stretch:112%;margin-right:auto;white-space:nowrap}
 nav b i{font-style:normal;color:var(--hot)}
 nav .links{display:flex;gap:24px}
-nav .links a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px}
+nav .links a{white-space:nowrap;text-decoration:none;color:var(--mute);font-weight:500;font-size:15px}
 nav .links a:hover{color:var(--ink)}
-nav .btn{min-height:40px;padding:0 16px;font-size:15px}
-@media(max-width:780px){nav .links{display:none}}
+nav .btn{min-height:40px;padding:0 16px;font-size:15px;white-space:nowrap}
+@media(max-width:920px){nav .links{display:none}}
 
 /* hero */
 .hero{position:relative;overflow:hidden;padding-top:clamp(36px,5vw,72px)}
@@ -122,6 +136,19 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 .steps p{color:var(--mute);margin:8px 0 0}
 .pay{margin-top:36px;color:var(--soft)}
 
+/* dúvidas */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
+@media(max-width:860px){.faq .wrap{grid-template-columns:minmax(0,1fr)}}
+.faq .intro p{color:var(--mute);margin-top:16px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:2px solid var(--ink)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;min-height:44px;font:700 19px Archivo,sans-serif;font-stretch:112%}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 28px Inter,sans-serif;color:var(--hot);line-height:1;flex:none;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--soft);margin:0 0 20px;max-width:46em}
+@media(prefers-reduced-motion:reduce){summary::after{transition:none}}
+
 /* contato */
 .contact{background:var(--hot);color:#0a0a0a}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
@@ -141,7 +168,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:#777;display:flex;flex-wr
 <nav>
   <div class="wrap">
     <b>Vitor Imperial<i>.</i></b>
-    <div class="links"><a href="#sobre">Sobre mim</a><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#processo">Como contratar</a></div>
+    <div class="links"><a href="#sobre">Sobre mim</a><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#processo">Como contratar</a><a href="#duvidas">Dúvidas</a></div>
     <a class="btn hot" href="#contato">Me contrate</a>
   </div>
 </nav>
@@ -248,6 +275,17 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:#777;display:flex;flex-wr
   </div>
 </section>
 
+<section class="band faq" id="duvidas">
+  <div class="wrap">
+    <div class="intro">
+      <p class="kick">Dúvidas</p>
+      <h2>Perguntas frequentes</h2>
+      <p>Não achou a sua? Me chama no WhatsApp que eu respondo.</p>
+    </div>
+    <div class="qs" id="qs"></div>
+  </div>
+</section>
+
 <section class="band contact" id="contato">
   <div class="wrap">
     <div>
@@ -306,6 +344,16 @@ const stp = [
   {t:'Entrega',d:'Coloco o site no ar no seu domínio, testamos juntos e ele é seu.'}
 ];
 $('stp').innerHTML = stp.map((s,i) => `<div><b>Etapa ${i+1}</b><h3>${s.t}</h3><p>${s.d}</p></div>`).join('');
+
+const qs = [
+  {q:'Já tenho Instagram. Preciso mesmo de um site?',a:'O Instagram é ótimo para mostrar o dia a dia, mas quem procura no Google não chega até ele. O site aparece na busca, reúne tudo num lugar só (serviços, preços, endereço, horário) e passa mais confiança. Os dois funcionam melhor juntos, e o site pode até mostrar o seu feed.'},
+  {q:'Tenho que pagar mensalidade?',a:'Não é obrigatório. Você paga o site uma vez. Os únicos custos fixos são o domínio (cerca de R$ 40 por ano) e a hospedagem, que podem ser bem baratos ou até grátis dependendo do site. A manutenção mensal é opcional, para quem prefere que eu cuide das atualizações.'},
+  {q:'Consigo mudar alguma coisa sozinho depois?',a:'Sim, dá para deixar partes editáveis, como preços, promoções ou fotos. Também posso fazer as mudanças para você, pela manutenção mensal ou cobrando só quando precisar.'},
+  {q:'Não tenho fotos nem textos prontos. E agora?',a:'Sem problema. Eu te ajudo a organizar os textos a partir de uma conversa sobre o seu negócio e indico o que fotografar. Fotos de celular bem tiradas já funcionam muito bem.'},
+  {q:'Quanto tempo leva para ficar pronto?',a:'Um site completo leva cerca de 4 semanas, contando a partir do envio das fotos e textos. Sites mais simples podem sair antes.'},
+  {q:'Como funciona o pagamento?',a:'Metade na aprovação da proposta e metade na entrega, com o site no ar. Tudo via Pix.'}
+];
+$('qs').innerHTML = qs.map(x => `<details><summary>${x.q}</summary><p>${x.a}</p></details>`).join('');
 
 $('wnum').textContent = WHATS_TXT;
 document.querySelectorAll('.js-wa').forEach(a => { a.href = wa('Olá, Vitor! Vi seu site e gostaria de conversar sobre um projeto.'); a.target = '_blank'; a.rel = 'noopener'; });
