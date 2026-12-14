@@ -16,4 +16,3 @@ No início do script, no fim do `index.html`:
 
 - `WHATS` e `WHATS_TXT`: número de WhatsApp
 
-A foto do topo fica embutida no próprio `index.html` (dentro da `<div class="frame">`), para aparecer mesmo quando o arquivo é aberto sozinho. O original está em `foto.webp`.
