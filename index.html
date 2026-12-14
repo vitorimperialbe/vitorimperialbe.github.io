@@ -114,7 +114,7 @@ nav.open .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
 /* serviços */
 .svc{border-top:2px solid var(--ink)}
-.svc div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 11.5em;gap:8px 36px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.svc div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 12.5em;gap:8px 36px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .svc p{color:var(--mute);margin:0}
 .svc em{font-style:normal;font-weight:600;color:var(--hot);white-space:nowrap;text-align:right}
 @media(max-width:760px){.svc em{text-align:left}}
@@ -347,10 +347,11 @@ const why = [
 $('why').innerHTML = why.map(w => `<div><b>${w.b}</b><h3>${w.t}</h3><p>${w.d}</p></div>`).join('');
 
 const svc = [
-  {t:'Site institucional',d:'Apresentação do negócio, serviços, fotos, horário, mapa e botão de WhatsApp. Responsivo e configurado para o Google.',p:'a partir de R$ 1.300'},
-  {t:'Funções sob medida',d:'Orçamento automático, agendamento, formulários e outras ferramentas que economizam tempo no atendimento.',p:'a partir de R$ 800'},
+  {t:'Página única',d:'Uma página com apresentação, serviços, fotos e botão de WhatsApp. Ideal para começar com pouco investimento.',p:'a partir de R$ 650'},
+  {t:'Site institucional',d:'Site completo com várias seções: negócio, serviços, fotos, horário, mapa e WhatsApp. Responsivo e configurado para o Google.',p:'a partir de R$ 1.300'},
+  {t:'Funções sob medida',d:'Orçamento automático, agendamento, formulários e outras ferramentas que economizam tempo no atendimento.',p:'a partir de R$ 300'},
   {t:'Venda online',d:'Catálogo com carrinho e pedido pelo WhatsApp, ou loja virtual com pagamento no site.',p:'sob consulta'},
-  {t:'Manutenção mensal',d:'Atualização de preços, fotos e textos, backups e monitoramento para o site ficar sempre no ar.',p:'R$ 120 por mês'}
+  {t:'Manutenção mensal',d:'Atualização de preços, fotos e textos, backups e monitoramento para o site ficar sempre no ar.',p:'a partir de R$ 120/mês'}
 ];
 $('svc').innerHTML = svc.map(s => `<div><h3>${s.t}</h3><p>${s.d}</p><em>${s.p}</em></div>`).join('');
 
