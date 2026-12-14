@@ -114,9 +114,10 @@ nav.open .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
 /* serviços */
 .svc{border-top:2px solid var(--ink)}
-.svc div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:8px 36px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.svc div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 11.5em;gap:8px 36px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .svc p{color:var(--mute);margin:0}
-.svc em{font-style:normal;font-weight:600;color:var(--hot);white-space:nowrap}
+.svc em{font-style:normal;font-weight:600;color:var(--hot);white-space:nowrap;text-align:right}
+@media(max-width:760px){.svc em{text-align:left}}
 @media(max-width:760px){.svc div{grid-template-columns:minmax(0,1fr)}}
 .also{margin-top:26px;color:var(--mute)}
 .also b{color:var(--ink)}
@@ -257,9 +258,9 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:#777;display:flex;flex-wr
     </div>
     <div class="feat">
       <div class="t">
-        <span class="tag">Em desenvolvimento</span>
-        <h3>Bertolli Cell</h3>
-        <p style="margin-top:10px">Site para uma loja de bairro com três frentes: assistência técnica de celulares, impressões e personalizados.</p>
+        <span class="tag">Projeto conceito</span>
+        <h3>Orçamento automático para gráfica e assistência técnica</h3>
+        <p style="margin-top:10px">Site para uma loja de bairro que faz conserto de celulares, impressões e personalizados, com orçamento na hora pelo próprio site.</p>
         <ul>
           <li>Apresentação da loja e dos serviços</li>
           <li>Orçamento automático: o cliente vê o preço na hora</li>
