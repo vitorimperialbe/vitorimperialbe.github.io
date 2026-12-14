@@ -153,7 +153,14 @@ nav.open .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .steps div{border-top:2px solid var(--hot);padding-top:18px}
 .steps b{display:block;font:600 14px Inter,sans-serif;color:var(--hot);margin-bottom:8px}
 .steps p{color:var(--mute);margin:8px 0 0}
-.pay{margin-top:36px;color:var(--soft)}
+.incl{margin-top:44px;padding:clamp(22px,3vw,32px);border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.incl ul{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.incl ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.incl ul{grid-template-columns:minmax(0,1fr)}}
+.incl li{color:var(--mute);padding-left:28px;position:relative}
+.incl li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:var(--hot) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a0a0a' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.incl li b{display:block;color:var(--ink);margin-bottom:2px}
+.pay{margin-top:28px;color:var(--soft)}
 
 /* dúvidas */
 .faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
@@ -174,6 +181,12 @@ details p{color:var(--soft);margin:0 0 20px;max-width:46em}
 @media(max-width:820px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
 .contact h2{font-size:clamp(34px,5vw,58px)}
 .contact p{font-size:18px;margin-top:18px}
+.cinfo{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid #0a0a0a33}
+.cinfo li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid #0a0a0a33;font-size:16px}
+.cinfo span{font-weight:500;opacity:.75}
+.cinfo b{font-weight:700;overflow-wrap:anywhere}
+.cinfo a{text-decoration:none}.cinfo a:hover b{text-decoration:underline}
+@media(max-width:400px){.cinfo li{grid-template-columns:minmax(0,1fr);gap:0}}
 form{background:#0a0a0a;color:var(--ink);border-radius:12px;padding:clamp(20px,3vw,30px);display:grid;gap:14px}
 form label{font-size:14px;font-weight:600;display:block;margin-bottom:5px;color:var(--soft)}
 form input,form select,form textarea{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid #333;border-radius:6px;background:#161616;color:var(--ink);min-height:48px}
@@ -291,6 +304,15 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:#777;display:flex;flex-wr
       <div><p class="kick">Como contratar</p><h2>Do primeiro papo ao site no ar</h2></div>
     </div>
     <div class="steps" id="stp"></div>
+    <div class="incl">
+      <h3>Toda entrega inclui</h3>
+      <ul>
+        <li><b>Site seguro</b>Com o cadeado de segurança (https) ativado.</li>
+        <li><b>Pronto para o Google</b>Configurado para aparecer nas buscas.</li>
+        <li><b>Tudo no seu nome</b>Domínio e hospedagem configurados por mim, no seu nome.</li>
+        <li><b>Explicação de uso</b>Uma conversa rápida mostrando como o site funciona.</li>
+      </ul>
+    </div>
     <p class="pay">Pagamento em duas partes, via Pix: metade na aprovação da proposta e metade na entrega.</p>
   </div>
 </section>
@@ -311,7 +333,12 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:#777;display:flex;flex-wr
     <div>
       <h2>Bora tirar seu site do papel?</h2>
       <p>Me conta rapidamente sobre o seu negócio. A mensagem vai pronta para o meu WhatsApp e eu respondo com uma proposta, sem compromisso.</p>
-      <p>WhatsApp: <b id="wnum"></b></p>
+      <ul class="cinfo">
+        <li><span>WhatsApp</span><b id="wnum"></b></li>
+        <li><span>E-mail</span><a href="mailto:vitorimperialbertolli@gmail.com"><b>vitorimperialbertolli@gmail.com</b></a></li>
+        <li><span>Resposta</span><b>em até 24 horas</b></li>
+        <li><span>Atendimento</span><b>100% online, para todo o Brasil. Em São Paulo, também presencial.</b></li>
+      </ul>
     </div>
     <form id="cf">
       <div><label for="cn">Seu nome</label><input id="cn" autocomplete="name" required></div>
@@ -324,7 +351,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:#777;display:flex;flex-wr
 
 <footer>
   <span>© <span id="yr"></span> Vitor Imperial. Desenvolvimento web.</span>
-  <a href="https://github.com/vitorimperialbe" target="_blank" rel="noopener">github.com/vitorimperialbe</a>
+  <span><a href="mailto:vitorimperialbertolli@gmail.com">vitorimperialbertolli@gmail.com</a> · <a href="https://github.com/vitorimperialbe" target="_blank" rel="noopener">github.com/vitorimperialbe</a></span>
 </footer>
 
 <script>
