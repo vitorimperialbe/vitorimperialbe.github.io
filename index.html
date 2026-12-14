@@ -55,12 +55,26 @@ nav .links{display:flex;gap:24px}
 nav .links a{white-space:nowrap;text-decoration:none;color:var(--mute);font-weight:500;font-size:15px}
 nav .links a:hover{color:var(--ink)}
 nav .btn{min-height:40px;padding:0 16px;font-size:15px;white-space:nowrap}
-@media(max-width:920px){nav .links{display:none}}
+nav .menu{display:none;width:44px;height:44px;margin-right:-8px;border:0;background:none;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;flex:none}
+nav .menu span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+nav.open .menu span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+nav.open .menu span:nth-child(2){opacity:0}
+nav.open .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:920px){
+  nav .wrap{gap:12px;position:relative}
+  nav .menu{display:flex}
+  nav .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#0a0a0a;border-bottom:1px solid var(--line);padding:6px max(5vw,16px) 14px;box-shadow:0 20px 40px #000c}
+  nav.open .links{display:flex}
+  nav .links a{font-size:18px;color:var(--ink);padding:14px 0;border-bottom:1px solid var(--line)}
+  nav .links a:last-child{border-bottom:0}
+}
+@media(max-width:380px){nav .btn{padding:0 12px;font-size:14px}nav b{font-size:17px}}
+@media(prefers-reduced-motion:reduce){nav .menu span{transition:none}}
 
 /* hero */
 .hero{position:relative;overflow:hidden;padding-top:clamp(36px,5vw,72px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,5vw,80px);align-items:center}
-@media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .pic{order:-1;max-width:300px}}
+@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .pic{order:-1;max-width:280px}}
 .hero .sub{font-size:clamp(18px,1.7vw,21px);color:var(--soft);margin-top:24px;max-width:31em}
 .hero .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .hero .go .btn{min-width:230px}
@@ -68,7 +82,7 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px;white-space:nowrap}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
 .facts b{display:block;font:800 clamp(22px,2.4vw,28px) Archivo,sans-serif;font-stretch:112%;white-space:nowrap}
 .facts span{display:block;font-size:14px;color:var(--mute);margin-top:4px}
-@media(max-width:560px){.facts{grid-template-columns:minmax(0,1fr);gap:0}.facts div{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.facts div:last-child{border-bottom:0}.facts b{font-size:22px;min-width:5.2em}.facts span{margin:0}}
+@media(max-width:1000px){.facts{grid-template-columns:minmax(0,1fr);gap:0}.facts div{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.facts div:last-child{border-bottom:0}.facts b{font-size:22px;min-width:6.2em}.facts span{margin:0}}
 
 /* foto */
 .pic{position:relative;width:100%;margin:0 auto}
@@ -171,8 +185,9 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:#777;display:flex;flex-wr
 <nav>
   <div class="wrap">
     <b>Vitor Imperial<i>.</i></b>
-    <div class="links"><a href="#sobre">Sobre mim</a><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#processo">Como contratar</a><a href="#duvidas">Dúvidas</a></div>
+    <div class="links" id="links"><a href="#sobre">Sobre mim</a><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#processo">Como contratar</a><a href="#duvidas">Dúvidas</a></div>
     <a class="btn hot" href="#contato">Me contrate</a>
+    <button class="menu" id="menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
@@ -357,6 +372,14 @@ const qs = [
   {q:'Como funciona o pagamento?',a:'Metade na aprovação da proposta e metade na entrega, com o site no ar. Tudo via Pix.'}
 ];
 $('qs').innerHTML = qs.map(x => `<details><summary>${x.q}</summary><p>${x.a}</p></details>`).join('');
+
+// menu do celular e tablet
+const nav = document.querySelector('nav');
+const setMenu = open => { nav.classList.toggle('open', open); $('menu').setAttribute('aria-expanded', open); $('menu').setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); };
+$('menu').addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+$('links').addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+document.addEventListener('click', e => { if (!nav.contains(e.target)) setMenu(false); });
 
 $('wnum').textContent = WHATS_TXT;
 document.querySelectorAll('.js-wa').forEach(a => { a.href = wa('Olá, Vitor! Vi seu site e gostaria de conversar sobre um projeto.'); a.target = '_blank'; a.rel = 'noopener'; });
