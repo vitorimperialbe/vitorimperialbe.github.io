@@ -159,12 +159,11 @@ nav.open .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .pv.b .bar{background:#16181d}
 .pv.b i{font-family:Anton,Impact,sans-serif;text-transform:uppercase}
 .pv.b .cta{background:#c8202f;color:#fff;border-radius:3px}
-.pv.b .pole{position:absolute;right:34px;top:42px;width:46px;height:132px;border-radius:23px;border:3px solid #c9ccd3;background:repeating-linear-gradient(-35deg,#c8202f 0 12px,#fff 12px 22px,#1d3f8f 22px 34px,#fff 34px 44px)}
 .pv.r{background:#fbeee9;color:#1c1a17}
 .pv.r .bar{background:#fff;border-bottom:1px solid #ece4dc}
 .pv.r i{font-family:"DM Serif Display",Georgia,serif}
 .pv.r .cta{background:#d7392b;color:#fff;border-radius:99px}
-.pv.r .dish{position:absolute;right:-20px;top:40px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#c93526 0 22%,#f2c76b 23% 42%,#f6f1eb 43% 58%,#fff 59%);box-shadow:0 10px 24px #0002}
+.pv img{position:absolute;right:20px;top:42px;bottom:0;width:34%;height:calc(100% - 42px);object-fit:cover;border-radius:6px 6px 0 0}
 .proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 @media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}}
 .proj div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:26px}
@@ -317,11 +316,11 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:#777;display:flex;flex-wr
     </div>
     <div class="demos">
       <a class="dm" href="barbearia/">
-        <div class="pv b" aria-hidden="true"><div class="bar"></div><div class="pole"></div><i>Corte na régua, sem fila.</i><span class="cta">Agendar horário</span></div>
+        <div class="pv b" aria-hidden="true"><div class="bar"></div><i>Corte na régua, sem fila.</i><span class="cta">Agendar horário</span><img src="barbearia/foto.webp" alt="" loading="lazy"></div>
         <div class="tx"><span class="tag">Projeto conceito</span><h3>Barbearia com agendamento</h3><p>O cliente escolhe o serviço, o dia e o horário livre, e o agendamento chega pronto no WhatsApp.</p><b>Ver o site →</b></div>
       </a>
       <a class="dm" href="restaurante/">
-        <div class="pv r" aria-hidden="true"><div class="bar"></div><i>Massa fresca, feita todo dia.</i><span class="cta">Ver cardápio</span><div class="dish"></div></div>
+        <div class="pv r" aria-hidden="true"><div class="bar"></div><i>Massa fresca, feita todo dia.</i><span class="cta">Ver cardápio</span><img src="restaurante/foto.webp" alt="" loading="lazy"></div>
         <div class="tx"><span class="tag">Projeto conceito</span><h3>Restaurante com pedido online</h3><p>Cardápio com carrinho: o cliente monta o pedido, informa o endereço e envia tudo pelo WhatsApp.</p><b>Ver o site →</b></div>
       </a>
     </div>
