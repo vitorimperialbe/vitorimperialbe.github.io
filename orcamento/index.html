@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traço &amp; Tela | Projeto conceito</title>
+<meta name="description" content="Site de demonstração de uma gráfica e assistência técnica, com orçamento na hora e pedido pelo WhatsApp. Projeto conceito de Vitor Imperial.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--c:#00aeef;--m:#c9005f;--y:#ffe100;--k:#10162f;--mute:#4d546e;--line:#d5d9e4;--field:#8a91a8;--wa:#157a40}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#fff;color:var(--k);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,66px);max-width:15em}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:22px;letter-spacing:-.01em}
+p{margin:0 0 14px}
+a{color:inherit}
+.band{padding-block:clamp(48px,6vw,84px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:8px;font:700 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* faixa de demonstração */
+.demo{background:#0a0a0a;color:#f5f5f5;font-size:14px;padding:9px max(5vw,16px);display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;align-items:center;text-align:center}
+.demo b{color:#ff5a1f}
+.demo a{color:#fff;font-weight:600}
+
+/* topo */
+header.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:24px;min-height:64px;padding-inline:max(5vw,16px);max-width:1244px}
+header.top b{font:800 23px "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin-right:auto;white-space:nowrap}
+header.top b i{font-style:normal;color:var(--m)}
+header.top nav{display:flex;gap:24px}
+header.top nav a{text-decoration:none;font-weight:500}
+header.top nav a:hover{text-decoration:underline;text-underline-offset:4px}
+header.top .btn{min-height:44px;padding:0 16px;font-size:15px;background:var(--k);color:#fff;white-space:nowrap}
+@media(max-width:760px){header.top nav{display:none}}
+
+/* orçamento */
+.quote{background:var(--c)}
+.quote .sub{font-size:clamp(18px,1.7vw,20px);max-width:34em;margin:16px 0 30px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"form view" "form total";grid-template-rows:1fr auto;background:#fff;border-radius:16px;overflow:hidden}
+.form{grid-area:form;padding:clamp(20px,3vw,34px);display:grid;gap:18px;align-content:start}
+.view{grid-area:view;background:#eef1f7;display:grid;place-items:center;padding:20px}
+.view svg{width:100%;max-width:440px;height:auto;display:block}
+.total{grid-area:total;background:var(--y);padding:clamp(20px,3vw,30px)}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr);grid-template-areas:"form" "view" "total";grid-template-rows:none}}
+
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#eef1f7;border-radius:10px;padding:4px}
+.tabs button{min-height:46px;border:0;border-radius:7px;background:none;color:var(--k);font:600 15px/1.2 Inter,sans-serif;cursor:pointer;padding:6px}
+.tabs button[aria-pressed=true]{background:var(--k);color:#fff}
+.fields{display:grid;gap:18px}
+label,legend{font-size:14px;font-weight:700;display:block;margin-bottom:6px;padding:0}
+fieldset{border:0;margin:0;padding:0}
+select,input{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--field);border-radius:8px;background:#fff;color:var(--k);min-height:48px}
+[aria-invalid=true]{border-color:var(--m);box-shadow:0 0 0 1px var(--m)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+.err{font-size:14px;font-weight:600;color:var(--m);margin:6px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:6px 14px;border:1px solid var(--field);border-radius:8px;background:#fff;color:var(--k);font:600 15px/1.25 Inter,sans-serif;cursor:pointer;text-align:left}
+.chips button[aria-pressed=true]{background:var(--k);border-color:var(--k);color:#fff}
+.qty{display:grid;grid-template-columns:48px 84px 48px;gap:8px}
+.qty button{border:1px solid var(--field);border-radius:8px;background:#fff;color:var(--k);font:600 22px/1 Inter,sans-serif;cursor:pointer;min-height:48px;padding:0}
+.qty input{text-align:center;font-weight:700}
+
+.lines{margin:0 0 14px;padding:0;list-style:none;font-size:15.5px;font-variant-numeric:tabular-nums}
+.lines li{display:flex;justify-content:space-between;gap:16px;padding:5px 0}
+.lines li span:last-child{white-space:nowrap;font-weight:600}
+.price{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 16px;border-top:2px solid var(--k);padding-top:12px}
+.price span{font-weight:700}
+.price strong{font:800 clamp(36px,4.4vw,50px)/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.total .btn{width:100%;margin-top:16px;background:var(--wa);color:#fff}
+.total .fine{font-size:14px;margin:12px 0 0}
+
+/* tabela */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 40px;margin-bottom:26px}
+.head p{color:var(--mute);max-width:30em;margin:0}
+.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,72px)}
+@media(max-width:760px){.lists{grid-template-columns:minmax(0,1fr)}}
+.lists h3{padding-bottom:12px;border-bottom:3px solid var(--k)}
+.lists ul{list-style:none;margin:0;padding:0}
+.lists li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.lists li b{white-space:nowrap}
+
+/* loja */
+.shop{background:var(--k);color:#fff}
+.shop .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px);margin-top:28px}
+@media(max-width:820px){.shop .cols{grid-template-columns:minmax(0,1fr)}}
+.shop p{color:#ccd2e6;margin:10px 0 0}
+
+/* janela */
+dialog{border:0;border-radius:14px;padding:0;max-width:min(440px,calc(100% - 32px));width:100%;color:var(--k);box-shadow:0 30px 80px #0008}
+dialog::backdrop{background:#000a}
+.dlg{padding:24px;display:grid;gap:14px}
+.dlg h3{font-size:25px}
+.bubble{background:#dcf8c6;border-radius:10px 10px 2px 10px;padding:12px 14px;font-size:15px;white-space:pre-line;line-height:1.5;overflow-wrap:anywhere}
+.dlg .note{font-size:14px;color:var(--mute);margin:0}
+.dlg .row{display:flex;flex-wrap:wrap;gap:10px}
+.dlg .row .btn{flex:1 1 170px;padding:0 14px}
+.dlg .ghost{background:#e9ecf3;color:var(--k)}
+.dlg .vi{background:#ff5a1f;color:#0a0a0a}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<div class="demo"><span><b>Projeto conceito.</b> Site de demonstração criado por Vitor Imperial. A loja e os preços são fictícios.</span><a href="../#contato">Quero um site assim</a></div>
+
+<header class="top">
+  <div class="wrap">
+    <b>Traço <i>&amp;</i> Tela</b>
+    <nav><a href="#orcamento">Orçamento</a><a href="#precos">Preços</a><a href="#loja">A loja</a></nav>
+    <a class="btn" href="#orcamento">Fazer orçamento</a>
+  </div>
+</header>
+
+<main>
+<section class="band quote" id="orcamento">
+  <div class="wrap">
+    <h1>Do banner ao conserto do celular, veja o preço na hora.</h1>
+    <p class="sub">Escolha o que você precisa e o valor aparece na tela. Gostou? O pedido vai pronto para o nosso WhatsApp.</p>
+
+    <form class="calc" id="f" novalidate>
+      <div class="form">
+        <div class="tabs" id="tabs">
+          <button type="button" data-m="print" aria-pressed="true">Impressos e personalizados</button>
+          <button type="button" data-m="fix" aria-pressed="false">Conserto de celular</button>
+        </div>
+
+        <div class="fields" id="print">
+          <div><label for="prod">Produto</label><select id="prod"></select></div>
+          <div id="size">
+            <div class="two">
+              <div><label for="w">Largura (m)</label><input id="w" inputmode="decimal" autocomplete="off" value="1,5" aria-describedby="sizemsg"></div>
+              <div><label for="h">Altura (m)</label><input id="h" inputmode="decimal" autocomplete="off" value="0,8" aria-describedby="sizemsg"></div>
+            </div>
+            <p id="sizemsg" class="hint" aria-live="polite"></p>
+          </div>
+          <fieldset><legend id="finl">Acabamento</legend><div class="chips" id="fin"></div></fieldset>
+          <div id="qbox">
+            <label for="q">Quantidade</label>
+            <div class="qty"><button type="button" id="less" aria-label="Diminuir quantidade">−</button><input id="q" inputmode="numeric" autocomplete="off" value="2" aria-describedby="qmsg"><button type="button" id="more" aria-label="Aumentar quantidade">+</button></div>
+            <p id="qmsg" class="hint" aria-live="polite"></p>
+          </div>
+          <div id="pbox"><label for="pack">Quantidade</label><select id="pack"></select></div>
+        </div>
+
+        <div class="fields" id="fix" hidden>
+          <fieldset><legend>O que aconteceu?</legend><div class="chips" id="job"></div></fieldset>
+          <div class="two">
+            <div><label for="brand">Marca</label><select id="brand"><option>Samsung</option><option>Motorola</option><option>Apple</option><option>Xiaomi</option><option>Outra</option></select></div>
+            <div><label for="model">Modelo</label><input id="model" autocomplete="off" maxlength="40" placeholder="Se souber"></div>
+          </div>
+        </div>
+
+        <div><label for="name">Seu nome</label><input id="name" autocomplete="given-name" maxlength="40" placeholder="Opcional"></div>
+      </div>
+
+      <div class="view"><svg id="art" viewBox="0 0 360 230" role="img"></svg></div>
+
+      <div class="total">
+        <ul class="lines" id="lines"></ul>
+        <div class="price" aria-live="polite"><span id="plabel">Valor estimado</span><strong id="price"></strong></div>
+        <button class="btn" type="submit">Enviar pedido pelo WhatsApp</button>
+        <p class="fine" id="fine"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="precos">
+  <div class="wrap">
+    <div class="head"><h2>Tabela de preços</h2><p>Preços de partida. Acabamento e quantidade entram no orçamento.</p></div>
+    <div class="lists">
+      <div><h3>Impressos e personalizados</h3><ul id="lp"></ul></div>
+      <div><h3>Conserto de celular</h3><ul id="lf"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band shop" id="loja">
+  <div class="wrap">
+    <h2>Retire e resolva na loja</h2>
+    <div class="cols">
+      <div><h3>Endereço</h3><p>Rua Exemplo, 456<br>São Paulo, SP</p><p>Endereço fictício, apenas para demonstração.</p></div>
+      <div><h3>Horário</h3><p>Segunda a sexta, 9h às 18h<br>Sábado, 9h às 13h</p></div>
+      <div><h3>Sua arte</h3><p>Envie em PDF ou PNG pelo WhatsApp, junto com o pedido. A gente confere antes de imprimir.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><span>Traço &amp; Tela é um negócio fictício.</span><span>Site de demonstração por <a href="../">Vitor Imperial</a></span></footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dlg">
+    <h3 id="dt">Assim chega no WhatsApp</h3>
+    <div class="bubble" id="msg"></div>
+    <p class="note">Isto é uma demonstração. Num site de verdade, essa mensagem vai direto para o WhatsApp da loja.</p>
+    <div class="row">
+      <button class="btn ghost" type="button" id="close">Voltar</button>
+      <a class="btn vi" id="vi" href="../#contato" target="_blank" rel="noopener">Quero um site assim</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+{
+const VITOR = '5511993093234';
+
+// ===== PREÇOS: a loja só mexe aqui =====
+// m2: preço por m² | un: preço por unidade | pack: preço por pacote
+// acabamentos: [nome, acréscimo por peça, acréscimo por m²]
+const PROD = [
+  {id:'banner', n:'Banner em lona', m2:70, min:.5, fin:[['Corte reto',0,0],['Com ilhós',10,0],['Bastão e corda',18,0]]},
+  {id:'adesivo', n:'Adesivo em vinil', m2:80, min:.25, fin:[['Corte reto',0,0],['Recorte no contorno',0,25]]},
+  {id:'cartao', n:'Cartão de visita', pack:[[100,60],[250,90],[500,130],[1000,190]], fin:[['Fosco',0,0],['Com verniz',40,0]]},
+  {id:'caneca', n:'Caneca personalizada', un:38, fin:[['Branca',0,0],['Interior colorido',6,0],['Mágica',17,0]]},
+  {id:'camiseta', n:'Camiseta estampada', un:49, fin:[['Só frente',0,0],['Frente e costas',15,0]]}
+];
+const DESC = [[30,15],[10,10]]; // a partir de X unidades, Y% de desconto (caneca e camiseta)
+const FIX = [['Tela quebrada',220],['Bateria fraca',120],['Não carrega',100],['Não sei o defeito',0]];
+const MAX_M = 5, MAX_Q = 500;
+// =======================================
+
+const $ = id => document.getElementById(id);
+const brl = v => 'R$ ' + v.toLocaleString('pt-BR', {minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2});
+const num = (v, d = 2) => v.toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d});
+const cents = v => Math.round((v + 1e-9) * 100) / 100;
+const read = id => { const t = $(id).value.trim().replace(',', '.'); return /^\d*\.?\d+$/.test(t) ? +t : NaN; };
+let mode = 'print', fin = 0, job = 0;
+const prod = () => PROD[$('prod').value];
+
+const chips = (box, list, cur) => { $(box).innerHTML = list.map((t, i) => `<button type="button" data-i="${i}" aria-pressed="${i === cur}">${t}</button>`).join(''); };
+const press = (box, i) => $(box).querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+
+// calcula o orçamento: {ok, total, lines, bad}
+const quote = () => {
+  if (mode === 'fix') {
+    const [n, p] = FIX[job];
+    return {ok: true, total: p, lines: [[n, p ? 'a partir de ' + brl(p) : 'avaliação grátis']]};
+  }
+  const p = prod(), f = p.fin[fin], lines = [], bad = [];
+  if (p.pack) {
+    const [q, v] = p.pack[$('pack').value];
+    lines.push([`${num(q, 0)} cartões`, brl(v)]);
+    if (f[1]) lines.push([f[0], brl(f[1])]);
+    return {ok: true, total: v + f[1], lines, q};
+  }
+  const q = read('q');
+  if (!Number.isInteger(q) || q < 1 || q > MAX_Q) bad.push('q');
+  if (p.m2) {
+    const w = read('w'), h = read('h');
+    if (!(w >= .05 && w <= MAX_M)) bad.push('w');
+    if (!(h >= .05 && h <= MAX_M)) bad.push('h');
+    if (bad.length) return {ok: false, bad, lines};
+    const real = w * h, area = Math.max(real, p.min), base = cents(area * q * p.m2), extra = cents(f[1] * q + f[2] * area * q);
+    lines.push([`${num(area * q)} m² a ${brl(p.m2)} o m²`, brl(base)]);
+    if (extra) lines.push([f[0], brl(extra)]);
+    return {ok: true, total: cents(base + extra), lines, q, w, h, small: real < p.min - 1e-9};
+  }
+  if (bad.length) return {ok: false, bad, lines};
+  const each = p.un + f[1], base = each * q, off = (DESC.find(d => q >= d[0]) || [0, 0])[1], cut = cents(base * off / 100);
+  lines.push([`${q} × ${brl(each)}`, brl(base)]);
+  if (off) lines.push([`Desconto de ${off}%`, '− ' + brl(cut)]);
+  return {ok: true, total: cents(base - cut), lines, q};
+};
+
+// desenho com as medidas, como numa ficha de produção
+const K = '#10162f', C = '#00aeef', M = '#c9005f', Y = '#ffe100';
+const txt = (x, y, t, s = 14, a = 'middle', c = K) => `<text x="${x}" y="${y}" font-family="Inter,sans-serif" font-size="${s}" font-weight="700" text-anchor="${a}" fill="${c}">${t}</text>`;
+const line = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${K}" stroke-width="1.2"/>`;
+const piece = (w, h, lw, lh, inner) => {
+  const s = Math.min(236 / w, 148 / h), W = Math.max(w * s, 6), H = Math.max(h * s, 6), x = 212 - W / 2, y = 124 - H / 2;
+  return line(x, y - 16, x + W, y - 16) + line(x, y - 21, x, y - 11) + line(x + W, y - 21, x + W, y - 11) + txt(x + W / 2, y - 24, lw)
+    + line(x - 16, y, x - 16, y + H) + line(x - 21, y, x - 11, y) + line(x - 21, y + H, x - 11, y + H) + txt(x - 25, y + H / 2 + 5, lh, 14, 'end')
+    + `<rect x="${x}" y="${y}" width="${W}" height="${H}" fill="#fff" stroke="${K}" stroke-width="1.5"/>` + inner(x, y, W, H);
+};
+const label = (x, y, W, H) => {
+  const s = Math.min(W / 6.2, H / 2.6, 30);
+  return `<rect x="${x + 1}" y="${y + H * .78}" width="${W - 2}" height="${Math.max(H * .22 - 1, 0)}" fill="${M}"/>` + (s > 7 ? txt(x + W / 2, y + H * .4 + s * .35, 'SUA ARTE', s) : '');
+};
+const draw = r => {
+  const p = prod();
+  let g = '', t = '';
+  if (mode === 'fix') {
+    const lit = i => job === i ? M : '#fff', ink = i => job === i ? '#fff' : K;
+    g = `<rect x="128" y="14" width="104" height="202" rx="16" fill="${K}"/><rect x="135" y="24" width="90" height="176" rx="8" fill="${lit(0)}"/>`
+      + (job === 0 ? `<path d="M225 60L186 92L200 122L160 146L135 188M186 92L150 70L135 76M200 122L225 138" fill="none" stroke="#fff" stroke-width="2"/>` : '')
+      + (job === 1 ? `<rect x="156" y="88" width="42" height="24" rx="4" fill="none" stroke="${K}" stroke-width="3"/><rect x="199" y="95" width="5" height="10" fill="${K}"/><rect x="160" y="92" width="9" height="16" fill="${M}"/>` : '')
+      + (job === 2 ? `<rect x="164" y="205" width="32" height="7" rx="3" fill="${M}"/><path d="M180 228V214" stroke="${M}" stroke-width="8"/>` + txt(180, 116, '0%', 24) : '')
+      + (job === 3 ? txt(180, 130, '?', 58) : '');
+    t = 'Celular: ' + FIX[job][0];
+  } else if (p.m2) {
+    if (!r.ok) { g = txt(180, 120, 'Confira as medidas', 16); t = 'Medidas inválidas'; }
+    else {
+      const f = fin;
+      g = piece(r.w, r.h, num(r.w) + ' m', num(r.h) + ' m', (x, y, W, H) => {
+        let o = label(x, y, W, H);
+        const d = Math.min(8, W / 5, H / 5);
+        if (p.id === 'banner' && f === 1) o += [[x + d, y + d], [x + W - d, y + d], [x + d, y + H - d], [x + W - d, y + H - d]].map(c => `<circle cx="${c[0]}" cy="${c[1]}" r="${d * .42}" fill="${C}" stroke="${K}" stroke-width="1.2"/>`).join('');
+        if (p.id === 'banner' && f === 2) o += `<rect x="${x - 5}" y="${y - 3}" width="${W + 10}" height="6" rx="3" fill="${K}"/><rect x="${x - 5}" y="${y + H - 3}" width="${W + 10}" height="6" rx="3" fill="${K}"/>`;
+        if (p.id === 'adesivo' && f === 1) o += `<rect x="${x + d}" y="${y + d}" width="${W - 2 * d}" height="${H - 2 * d}" rx="${d}" fill="none" stroke="${C}" stroke-width="2" stroke-dasharray="6 4"/>`;
+        return o;
+      });
+      t = `${p.n} de ${num(r.w)} por ${num(r.h)} metros`;
+    }
+  } else if (p.id === 'cartao') {
+    g = piece(9, 5, '9 cm', '5 cm', (x, y, W, H) => `<rect x="${x + 1}" y="${y + 1}" width="${W * .3}" height="${H - 2}" fill="${fin ? C : K}"/>` + txt(x + W * .4, y + H * .42, 'Seu nome', 22, 'start') + txt(x + W * .4, y + H * .6, 'Seu negócio', 14, 'start'));
+    t = 'Cartão de visita de 9 por 5 centímetros';
+  } else if (p.id === 'caneca') {
+    const body = fin === 2 ? K : '#fff', on = fin === 2 ? '#fff' : K;
+    g = `<path d="M226 78h22a30 30 0 0 1 30 30v14a34 34 0 0 1-34 34h-18" fill="none" stroke="${K}" stroke-width="13"/><path d="M106 48h124v134a16 16 0 0 1-16 16h-92a16 16 0 0 1-16-16z" fill="${body}" stroke="${K}" stroke-width="2"/><ellipse cx="168" cy="48" rx="62" ry="13" fill="${fin === 1 ? M : body}" stroke="${fin === 2 ? '#5a6180' : K}" stroke-width="2"/>`
+      + txt(168, 124, 'SUA', 25, 'middle', on) + txt(168, 151, 'ARTE', 25, 'middle', on);
+    t = 'Caneca ' + p.fin[fin][0].toLowerCase();
+  } else {
+    const shirt = (dx, s, a) => `<g transform="translate(${dx} ${115 - 100 * s}) scale(${s})"><path d="M-34 10L-86 34L-72 82L-50 74V190H50V74L72 82L86 34L34 10Q0 ${a ? 40 : 22} -34 10Z" fill="#fff" stroke="${K}" stroke-width="${2 / s}" stroke-linejoin="round"/><rect x="-32" y="64" width="64" height="58" fill="${a ? Y : C}"/>${txt(0, 90, 'SUA', 19)}${txt(0, 111, 'ARTE', 19)}</g>`;
+    g = fin ? shirt(98, .86, true) + shirt(262, .86, false) + txt(98, 224, 'Frente', 13) + txt(262, 224, 'Costas', 13) : shirt(180, 1.05, true);
+    t = 'Camiseta com estampa: ' + p.fin[fin][0].toLowerCase();
+  }
+  $('art').innerHTML = g;
+  $('art').setAttribute('aria-label', t);
+};
+
+const update = () => {
+  const r = quote(), p = prod(), bad = r.bad || [];
+  ['w', 'h', 'q'].forEach(i => $(i).setAttribute('aria-invalid', bad.includes(i)));
+  if (mode === 'print') {
+    const sb = bad.includes('w') || bad.includes('h');
+    $('sizemsg').className = sb ? 'err' : 'hint';
+    $('sizemsg').textContent = sb ? `Use a medida em metros, de 0,05 a ${MAX_M}. Exemplo: 1,5.` : p.m2 && r.small ? `Peças pequenas têm cobrança mínima de ${num(p.min)} m² cada.` : 'Medida em metros. Exemplo: 1,5.';
+    const qb = bad.includes('q');
+    $('qmsg').className = qb ? 'err' : 'hint';
+    $('qmsg').textContent = qb ? `Informe um número inteiro, de 1 a ${MAX_Q}.` : p.un ? '10% de desconto a partir de 10 unidades e 15% a partir de 30.' : '';
+  }
+  $('lines').innerHTML = r.lines.map(l => `<li><span>${l[0]}</span><span>${l[1]}</span></li>`).join('');
+  $('plabel').textContent = mode === 'fix' && r.total ? 'A partir de' : 'Valor estimado';
+  $('price').textContent = !r.ok ? '--' : r.total ? brl(r.total) : 'Grátis';
+  $('fine').textContent = mode === 'fix' ? 'O valor final depende do modelo e é confirmado depois da avaliação na loja.' : 'Valor estimado. A loja confirma o preço e o prazo depois de ver a sua arte.';
+  draw(r);
+  return r;
+};
+
+const setProd = () => {
+  const p = prod();
+  fin = 0;
+  $('size').hidden = !p.m2; $('qbox').hidden = !!p.pack; $('pbox').hidden = !p.pack;
+  $('finl').textContent = p.id === 'caneca' ? 'Modelo' : p.id === 'camiseta' ? 'Estampa' : 'Acabamento';
+  chips('fin', p.fin.map(f => f[0]), 0);
+  update();
+};
+const setMode = m => {
+  mode = m;
+  $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  $('print').hidden = m !== 'print'; $('fix').hidden = m !== 'fix';
+  update();
+};
+
+$('prod').innerHTML = PROD.map((p, i) => `<option value="${i}">${p.n}</option>`).join('');
+$('pack').innerHTML = PROD.find(p => p.pack).pack.map((k, i) => `<option value="${i}">${num(k[0], 0)} unidades</option>`).join('');
+chips('job', FIX.map(f => f[0]), 0);
+$('lp').innerHTML = PROD.map(p => `<li><span>${p.n}</span><b>${p.m2 ? brl(p.m2) + ' o m²' : p.un ? brl(p.un) + ' cada' : `${p.pack[0][0]} por ${brl(p.pack[0][1])}`}</b></li>`).join('');
+$('lf').innerHTML = FIX.map(f => `<li><span>${f[0]}</span><b>${f[1] ? 'a partir de ' + brl(f[1]) : 'avaliação grátis'}</b></li>`).join('');
+
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.m); });
+$('prod').addEventListener('change', setProd);
+$('fin').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { fin = +b.dataset.i; press('fin', fin); update(); } });
+$('job').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { job = +b.dataset.i; press('job', job); update(); } });
+['w', 'h', 'q', 'pack'].forEach(i => $(i).addEventListener('input', update));
+const step = d => { const q = read('q'); $('q').value = Math.min(MAX_Q, Math.max(1, (Number.isFinite(q) ? Math.round(q) : 0) + d)); update(); };
+$('less').addEventListener('click', () => step(-1));
+$('more').addEventListener('click', () => step(1));
+
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const r = update();
+  if (!r.ok) { $(r.bad.includes('w') ? 'w' : r.bad[0]).focus(); return; }
+  const nome = $('name').value.trim(), out = [];
+  if (mode === 'fix') {
+    const m = $('model').value.trim();
+    out.push('Olá! Quero consertar meu celular:', `Aparelho: ${$('brand').value === 'Outra' ? 'outra marca' : $('brand').value}${m ? ' ' + m : ''}`, `Problema: ${FIX[job][0].toLowerCase()}`, r.total ? `Valor no site: a partir de ${brl(r.total)}` : 'Quero fazer a avaliação grátis');
+  } else {
+    const p = prod();
+    out.push('Olá! Quero fazer um pedido:', p.n);
+    if (p.m2) out.push(`Medida: ${num(r.w)} x ${num(r.h)} m`);
+    out.push(`${$('finl').textContent}: ${p.fin[fin][0].toLowerCase()}`, `Quantidade: ${num(r.q, 0)}`, `Valor estimado: ${brl(r.total)}`);
+  }
+  if (nome) out.push(`Nome: ${nome}`);
+  $('msg').textContent = out.join('\n');
+  $('dlg').showModal();
+});
+$('close').addEventListener('click', () => $('dlg').close());
+$('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').close(); });
+$('vi').href = 'https://wa.me/' + VITOR + '?text=' + encodeURIComponent('Olá, Vitor! Vi o site de demonstração com orçamento automático e quero um site assim para o meu negócio.');
+setProd();
+}
+</script>
+</body>
+</html>
