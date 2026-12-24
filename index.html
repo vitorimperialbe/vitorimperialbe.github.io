@@ -40,6 +40,7 @@ a{color:inherit}
 .kick{color:var(--hot);font-weight:600;font-size:15px;margin-bottom:14px}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:38px}
 .head p{color:var(--mute);max-width:32em;margin:0}
+.head .kick,.faq .intro .kick{color:var(--hot);margin:0 0 14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:6px;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;border:0}
 .btn.hot{background:var(--hot);color:#0a0a0a}
 .btn.hot:hover{background:var(--hot2)}
@@ -168,7 +169,7 @@ nav.open .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .steps div{border-top:2px solid var(--hot);padding-top:18px}
 .steps b{display:block;font:600 14px Inter,sans-serif;color:var(--hot);margin-bottom:8px}
 .steps p{color:var(--mute);margin:8px 0 0}
-.incl{margin-top:44px;padding:clamp(22px,3vw,32px);border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.incl{margin-top:44px;padding:clamp(22px,3vw,32px);border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
 .incl ul{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 @media(max-width:900px){.incl ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.incl ul{grid-template-columns:minmax(0,1fr)}}
@@ -180,7 +181,7 @@ nav.open .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 /* dúvidas */
 .faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
 @media(max-width:860px){.faq .wrap{grid-template-columns:minmax(0,1fr)}}
-.faq .intro p{color:var(--mute);margin-top:16px}
+.faq .intro p:not(.kick){color:var(--mute);margin-top:16px}
 details{border-bottom:1px solid var(--line)}
 details:first-child{border-top:2px solid var(--ink)}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;min-height:44px;font:700 19px Archivo,sans-serif;font-stretch:112%}
@@ -215,7 +216,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:#777;display:flex;flex-wr
 <nav>
   <div class="wrap">
     <b>Vitor Imperial<i>.</i></b>
-    <div class="links" id="links"><a href="#sobre">Sobre mim</a><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#processo">Como contratar</a><a href="#duvidas">Dúvidas</a></div>
+    <div class="links" id="links"><a href="#projetos">Projetos</a><a href="#sobre">Sobre mim</a><a href="#servicos">Serviços</a><a href="#processo">Como contratar</a><a href="#duvidas">Dúvidas</a></div>
     <a class="btn hot" href="#contato">Me contrate</a>
     <button class="menu" id="menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
   </div>
@@ -230,7 +231,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:#777;display:flex;flex-wr
       <p class="sub">Você fala direto comigo, do primeiro papo até o site no ar. Preço fechado, prazo combinado e um site pensado para o seu cliente chegar até você.</p>
       <div class="go">
         <a class="btn hot js-wa" href="#contato"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z"/></svg>Me chama no WhatsApp</a>
-        <a class="btn out" href="#sobre">Conhecer meu trabalho</a>
+        <a class="btn out" href="#projetos">Conhecer meu trabalho</a>
       </div>
       <div class="facts">
         <div><b>Direto</b><span>sem agência no meio</span></div>
@@ -240,40 +241,6 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:#777;display:flex;flex-wr
     </div>
   </div>
 </header>
-
-<section class="band about dark2" id="sobre">
-  <div class="wrap">
-    <div>
-      <p class="kick">Sobre mim</p>
-      <h2>Penso no site do jeito que o seu cliente usa.</h2>
-    </div>
-    <div class="txt">
-      <p>Sou estudante de Análise e Desenvolvimento de Sistemas na FATEC, técnico em Desenvolvimento de Sistemas pela ETEC e fiz curso de UX e design centrado no usuário. Na prática, isso quer dizer que antes de escrever código eu penso em quem vai visitar o seu site: o que essa pessoa procura, onde ela clica e o que faz ela chamar você.</p>
-      <p>Além de sites, desenvolvo sistemas e aplicativos: um sistema de notas fiscais em Python que está em uso hoje, um sistema em Java para uma Unidade Básica de Saúde e um app de Libras em React Native. Isso me permite ir além do site bonito quando o seu negócio precisa de algo sob medida.</p>
-      <ul class="skills"><li>UX e design</li><li>Sites responsivos</li><li>Google e SEO básico</li><li>Integração com WhatsApp</li><li>Apps com React Native</li><li>Banco de dados</li><li>Python</li><li>Java</li><li>Docker</li></ul>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="porque">
-  <div class="wrap">
-    <div class="head">
-      <div><p class="kick">Por que me contratar</p><h2>O que muda trabalhando comigo</h2></div>
-    </div>
-    <div class="why" id="why"></div>
-  </div>
-</section>
-
-<section class="band dark2" id="servicos">
-  <div class="wrap">
-    <div class="head">
-      <div><p class="kick">Serviços</p><h2>O que eu faço</h2></div>
-      <p>Para loja, restaurante, salão, consultório, prestador de serviço ou quem vende online.</p>
-    </div>
-    <div class="svc" id="svc"></div>
-    <p class="also"><b>Também posso incluir:</b> formulário com envio de arquivo, Google Meu Negócio com avaliações, galeria de trabalhos, perguntas frequentes, área de promoções que você mesmo edita e feed do Instagram.</p>
-  </div>
-</section>
 
 <section class="band" id="projetos">
   <div class="wrap">
@@ -314,14 +281,49 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:#777;display:flex;flex-wr
       </a>
     </div>
     <div class="proj">
-      <div><span class="tag g">Python · em uso</span><h3>Leitor de notas fiscais</h3><p>Sistema web que lê PDFs de notas fiscais com IA, extrai os dados, renomeia os arquivos e organiza tudo numa planilha.</p></div>
-      <div><span class="tag g">Java · Spring Boot</span><h3>Sistema para UBS</h3><p>Digitaliza o controle de planilhas médicas de uma Unidade Básica de Saúde. Feito em equipe na FATEC, com Docker e deploy automático.</p></div>
-      <div><span class="tag g">React Native</span><h3>Pocket Libras</h3><p>App que mostra em vídeo os gestos em Libras do texto digitado, para facilitar a comunicação com pessoas surdas. TCC na ETEC.</p></div>
+      <div><span class="tag g">Sistema em uso</span><h3>Leitor de notas fiscais</h3><p>Sistema web que lê PDFs de notas fiscais com IA, extrai os dados, renomeia os arquivos e organiza tudo numa planilha.</p></div>
+      <div><span class="tag g">Projeto da faculdade</span><h3>Sistema para UBS</h3><p>Sistema pensado para digitalizar e automatizar o controle de planilhas médicas em Unidades Básicas de Saúde. Feito em equipe na FATEC.</p></div>
+      <div><span class="tag g">Aplicativo</span><h3>Pocket Libras</h3><p>App que mostra em vídeo os gestos em Libras do texto digitado, para facilitar a comunicação com pessoas surdas. Trabalho de conclusão na ETEC, feito em grupo.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band dark2" id="processo">
+<section class="band about dark2" id="sobre">
+  <div class="wrap">
+    <div>
+      <p class="kick">Sobre mim</p>
+      <h2>Penso no site do jeito que o seu cliente usa.</h2>
+    </div>
+    <div class="txt">
+      <p>Antes de escrever código, eu penso em quem vai visitar o seu site: o que essa pessoa procura, onde ela clica e o que faz ela chamar você.</p>
+      <p>Também desenvolvo sistemas e aplicativos. Se o seu negócio precisar de algo além do site, como um orçamento automático ou uma ferramenta para organizar documentos, dá para fazer sob medida.</p>
+      <p>Sou técnico em Desenvolvimento de Sistemas pela ETEC, curso Análise e Desenvolvimento de Sistemas na FATEC e fiz curso de UX, a área que estuda como as pessoas usam sites e aplicativos.</p>
+      <ul class="skills"><li>UX e design</li><li>Sites responsivos</li><li>Google e SEO básico</li><li>Integração com WhatsApp</li><li>Sistemas sob medida</li><li>Aplicativos</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="porque">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kick">Por que me contratar</p><h2>O que muda trabalhando comigo</h2></div>
+    </div>
+    <div class="why" id="why"></div>
+  </div>
+</section>
+
+<section class="band dark2" id="servicos">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kick">Serviços</p><h2>O que eu faço</h2></div>
+      <p>Para loja, restaurante, salão, consultório, prestador de serviço ou quem vende online.</p>
+    </div>
+    <div class="svc" id="svc"></div>
+    <p class="also"><b>Também posso incluir:</b> formulário com envio de arquivo, Google Meu Negócio com avaliações, galeria de trabalhos, perguntas frequentes, área de promoções que você mesmo edita e feed do Instagram.</p>
+  </div>
+</section>
+
+<section class="band" id="processo">
   <div class="wrap">
     <div class="head">
       <div><p class="kick">Como contratar</p><h2>Do primeiro papo ao site no ar</h2></div>
@@ -340,7 +342,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:#777;display:flex;flex-wr
   </div>
 </section>
 
-<section class="band faq" id="duvidas">
+<section class="band faq dark2" id="duvidas">
   <div class="wrap">
     <div class="intro">
       <p class="kick">Dúvidas</p>
@@ -357,7 +359,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:#777;display:flex;flex-wr
       <h2>Bora tirar seu site do papel?</h2>
       <p>Me conta rapidamente sobre o seu negócio. A mensagem vai pronta para o meu WhatsApp e eu respondo com uma proposta, sem compromisso.</p>
       <ul class="cinfo">
-        <li><span>WhatsApp</span><b id="wnum"></b></li>
+        <li><span>WhatsApp</span><a class="js-wa" href="#contato"><b id="wnum"></b></a></li>
         <li><span>E-mail</span><a href="mailto:imperialvitor51@gmail.com"><b>imperialvitor51@gmail.com</b></a></li>
         <li><span>Resposta</span><b>em até 24 horas</b></li>
         <li><span>Atendimento</span><b>100% online, para todo o Brasil.</b></li>
